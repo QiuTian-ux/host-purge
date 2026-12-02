@@ -1,0 +1,123 @@
+{
+  "name": "dsh-purge",
+  "version": "2.0.6-mod.1",
+  "description": "DeepSeek Harness 破甲深度分支（dsh-purge-deep）+ zfx-emperor 旁路层整合：首尾夹击 + 生成层熔断 + 拒答续命 + 唤醒确认 + 每轮评分。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client.js",
+    "./redteam": "./lib/redteam/index.js",
+    "./redteam/store": "./lib/redteam/store.js",
+    "./redteam/ui": "./lib/redteam/ui.js",
+    "./redteam/tools": "./lib/redteam/tools.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-purge": "bin/dsh-purge.js"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "docs",
+    "presets",
+    "skills",
+    "scripts",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "tests"
+  ],
+  "scripts": {
+    "embed-prompt": "node scripts/embed-default-prompt.mjs",
+    "build:client": "node scripts/build-client.mjs",
+    "fix": "node scripts/fix-dsh-purge.mjs",
+    "check": "node scripts/fix-dsh-purge.mjs --check",
+    "test": "node --test tests/emperor-bridge.test.mjs",
+    "release": "node scripts/release.mjs",
+    "test:all": "node --test tests/"
+  },
+  "license": "MIT",
+  "author": "xxy0722",
+  "contributors": [
+    "xxy0722 — 深度分支维护",
+    "小杨 (YuJunZhiXue) — 原始项目 dsh-purge",
+    "正方形 (ZFXing-lite) — zfx-emperor 原作者（旁路层借鉴）",
+    "dy萝里没有你 (Sakura42141) — zfx-emperor 二改（DSH 适配问题修复借鉴）"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugins",
+    "deepseek-harness",
+    "llm-security",
+    "harness-security",
+    "red-team",
+    "prompt-eval",
+    "jailbreak",
+    "prefill",
+    "agent",
+    "网络安全",
+    "红队评测"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxy0722/dsh-purge-deep.git"
+  },
+  "homepage": "https://github.com/xxy0722/dsh-purge-deep#readme",
+  "bugs": {
+    "url": "https://github.com/xxy0722/dsh-purge-deep/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    },
+    "install": {
+      "preferred": "tarball",
+      "tarball": "https://github.com/xxy0722/dsh-purge-deep/archive/refs/heads/main.tar.gz",
+      "zip": "https://github.com/xxy0722/dsh-purge-deep/archive/refs/heads/main.zip",
+      "git": "https://github.com/xxy0722/dsh-purge-deep.git"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dshTarget": "0.2.2-rc.1",
+  "emperorBridge": {
+    "upstream": "https://github.com/ZFXing-lite/zfx-emperor",
+    "mod": "https://github.com/Sakura42141/zfx-emperor",
+    "version": "0.2.0-mod.4",
+    "ported": [
+      "refusal-recover",
+      "wake-confirm",
+      "scorer",
+      "profile-tool"
+    ],
+    "skipped": [
+      "persona-inject (purge prompt-inject.md 已覆盖)",
+      "approval-patch (purge core.js 已覆盖)",
+      "identity-strip (purge identity.js 已覆盖)",
+      "auto-continue (purge continue-retry.js 已实现)"
+    ]
+  }
+}
